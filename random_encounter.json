@@ -4,5 +4,7 @@
 	"sceneLowCoolant",
 	"sceneOilPressure",
 	"sceneWinterDischarge",
-	"sceneTirePop"
+	"sceneTirePop",
+	"sceneRodKnock",
+	"sceneLeakyBoi"
 ]

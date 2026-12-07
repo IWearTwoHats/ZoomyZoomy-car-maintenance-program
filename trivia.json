@@ -120,32 +120,31 @@
 			},
 			{
 				"name": "It's because my oil froze and is now gumming the inside of my engine",
-				"type": "triv_failure",
-				"dialogue": "In Oregon it never gets cold enough to \"freeze\" the oil, oil freezes at a minimum of -4°F",
-				"hint": "newBattery"
+				"type": "one_time_dialogue",
+				"dialogue": "After researching the issue on google, you discover that in Oregon it never gets cold enough to \"freeze\" the oil. Oil freezes at a minimum of -4°F"
 			},
 			{
 				"name": "It's because I forgot to change the carburetor filter and now it's not getting oil",
-				"type": "triv_failure",
-				"dialogue": "This answer has many things wrong with it, for one carburetors don't have a filter inside, mostly they have an air intake filter outside or a fuel filter also outside of the carburetor. Another flaw is that the carburetor doesn't use oil or pump oil anywhere. Also lastly most cars have switched to electronic fuel injection.",
-				"hint": "newBattery",
+				"type": "oneTimeDialogue",
+				"dialogue": "changeCFil",
 				"removeRandomEncounter": true
 			},
 			{
-				"name": "It's because I forgot to change the spark plugs in my diesel",
+				"name": "It's because I forgot to change the spark plugs in my diesel engine",
 				"type": "triv_failure",
-				"dialogue": "Diesel engines do not use traditional spark plugs in the engine, but they use glow plugs due to how a diesel engine runs at a higher compression ratio.",
+				"dialogue": "dieselGlowPlug",
 				"hint": "newBattery"
 			}
 		]
 	},
 	"sceneTirePop": {
-		"scene": "You're driving down I-5 and notice some shrapnel in the road and it looks sharp. As you swerve around it you notice a bump and know that you hit it, you get out of the car and realize you hear a hissing sound in your rear right tire. Luckily you were close enough that you made it home, how do you check where the puncture is?",
+		"scene": "You're driving down I-5 and notice some shrapnel in the road and it looks sharp. As you swerve around it you notice a bump and know that you hit it. You get out of the car and hear a hissing sound in your rear right tire. Luckily you were close enough that you made it home, how do you check where the puncture is?",
 		"answers": [
 			{
 				"name": "Use a spray bottle with a mixture of soap and water.",
 				"type": "triv_success",
-				"dialogue": "soapPatchTire"
+				"dialogue": "soapPatchTire",
+				"removeRandomEncounter": true
 			},
 			{
 				"name": "Grab a small handheld torch to find where the leak is.",
@@ -159,35 +158,66 @@
 			},
 			{
 				"name": "Take off the tire and put it in a big tub of water",
-				"type": "triv_failure",
-				"dialogue": "yesNo",
-				"hint": "soapPatchTire"
+				"type": "triv_success",
+				"dialogue": "tireTub",
+				"hint": "Maybe use a more portable source of water next time?"
 			}
 		]
 	},
-	"cat": {
-		"scene": "cat",
+	"sceneRodKnock": {
+		"scene": "You're about to drive to school in the morning, but as you start your car, a subtle but persistant knocking sound makes itself known.",
 		"answers": [
 			{
-				"name": "Do the cat",
+				"name": "Ignore it and turn up your music",
 				"type": "triv_failiure",
-				"dialogue": "You are a failure."
+				"dialogue": "loudMusic",
+				"setattrs": {"engineSeizeTime": 2}
 			},
 			{
-				"name": "Do not the cat",
+				"name": "Take it to the mechanic",
 				"type": "triv_success",
-				"dialogue": "yes"
+				"dialogue": "You take it to the mechanic and he says it was what is called a *\"Rod Knock\"*. He explains that it was caused by having too little oil in your engine."
+			},
+			{
+				"name": "Google it to see if you can do it yourself",
+				"type": "one_time_dialogue",
+				"dialogue": "After uploading the sound to google, it tells you that the may be experiencing a \"*Rod Knock*\". That doesn't sound good, so you take it to the mechanic. He explains that the car doesn't have enough oil inside."
 			}
 		]
 	},
-	"Scoop": {
-		"scene": "Sweep",
+	"sceneLeakyBoi": {
+		"scene": "You walk out to your car and notice something under your car, you look underneath it and see a rainbowish liquid. What do you do?",
 		"answers": [
 			{
-				"name": "Don't sweep",
-				"type": "triv_success",
-				"dialogue": "yes"
+				"name": "Ignore the issue because a car can't leak",
+				"type": "one_time_dialogue",
+				"dialogue": "After you've ignored the not-problem, you began to smell the scent of extremely hot metal.",
+				"addOptions": [
+					{
+						"name": "Take it to the Mechanic",
+						"type": "one_time_dialogue",
+						"dialogue": "He says that you had an oil leak and was causing damage to your engine which started to crack your piston head.",
+						"removeRandomEncounter": true
+					}
+				]
+			},
+			{
+				"name": "Google what the liquid could be", 
+				"type": "one_time_dialogue",
+				"dialogue": "The website you found said that it is most likely to be an oil leak that interacted with water.",
+				"addOptions": [
+					{
+						"name": "Take it to the Mechanic",
+						"type": "triv_success",
+						"dialouge": "LeakyBoiTriv",
+						"removeRandomEncounter": true
+					}
+				]
 			}
 		]
+	},
+	"sceneWobblyTire": {
+		"scene": "As you're driving along, you notice that the car is shaking. You stick your head out the window and see that the tire is wobbling.",
+		"answers": []
 	}
 }
