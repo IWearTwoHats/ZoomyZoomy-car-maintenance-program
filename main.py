@@ -86,6 +86,7 @@ def c_input(prompt: str='') -> str:
 	return input(prompt)
 
 def usercon():
+	"""Prompt the user to press a key to continue."""
 	input(f'{FG_BLUE+STYLE_BOLD}Press ENTER to continue...{STYLE_RESET}')
 
 def start_day():
@@ -123,7 +124,7 @@ def start_day():
 		# Take input from the user
 		ans = None
 		try:
-			ans = int(c_input(f'{FG_BLUE+STYLE_BOLD}Choose an option [1-{len(triv['answers'])}]> {STYLE_RESET+FG_MAGENTA}'))-1
+			ans = int(c_input(f'{FG_BLUE+STYLE_BOLD}Choose an option [{min(1, len(triv['answers']))}-{len(triv['answers'])}]> {STYLE_RESET+FG_MAGENTA}'))-1
 			print(end=STYLE_RESET, flush=True)
 		except ValueError:
 			nmsg = 'Enter a valid number.'
