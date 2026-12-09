@@ -5,8 +5,10 @@
 import os
 import copy
 import json
+import shutil
 from random import randint
 from typing import Any
+from PIL import Image
 
 from drawstring.color import (
 	FG_YELLOW,
@@ -29,8 +31,38 @@ TRIV_INCORRECT = 2
 ALL_TRIVIA: dict[str, dict[str, Any]] # Everyone gets global variables!
 CAN_RANDOM_ENCOUNTER: list[str]
 RANDOM_ENCOUNTER: list[str]
+CHARACTER: list[list[int]]
+GUY_STAGE = 0
+GUY_MAX_STAGE = 13
 
 class GameExit(Exception):...
+
+def get_image_size(path: str):
+	return Image.open(path).size
+
+def render_image(x: int, y: int, path: str):
+	image = Image.open(path)
+	bmp = image.load()
+	iwidth, iheight = get_image_size(path)
+	image_x = x+1
+	image_y = y+1
+	print(image_y)
+
+	print(end='\033[s')
+	for py in range(0, iheight, 2):
+		print(end=f'\033[{image_y+(py//2)};{image_x}H')
+		for px in range(iwidth):
+			color1 = bmp[px,py]
+			color2 = bmp[px,py+1]
+			print(end=f'\033[38;2;{color1[0]};{color1[1]};{color1[2]}m\033[48;2;{color2[0]};{color2[1]};{color2[2]}m▀')
+		print(end='\033[0m')
+	print(end='\033[u')
+
+def render_uncle():
+	ipath = os.path.dirname(__file__) + f'/images/guy_{GUY_STAGE:0>2}.png'
+	tsize = shutil.get_terminal_size()
+	isize = get_image_size(ipath)
+	render_image(0,tsize[1]-(isize[1]//2),ipath)
 
 def markdownish(string: str):
 	"""Etsy markdown parser"""
@@ -91,6 +123,7 @@ def usercon():
 
 def start_day():
 	"""Present the player with a problem, and update data accordingly."""
+	global GUY_STAGE
 	try:
 		if car.next_event is None:
 			t_num = randint(0,len(CAN_RANDOM_ENCOUNTER)-1) # Pick a random trivia question.
@@ -114,12 +147,14 @@ def start_day():
 
 		# Print options
 		for i, option in enumerate(triv['answers']):
-			print(f'{i+1}: {option['name']}')
+			print(f'{i+1}: {fdialogue(option['name'])}')
 
 		# Print status message
 		if nmsg is not None:
 			print(FG_YELLOW+nmsg+STYLE_RESET)
 			nmsg = None
+
+		render_uncle()
 
 		# Take input from the user
 		ans = None
@@ -174,6 +209,8 @@ def start_day():
 				# Whatever the user did, it's bad.
 				print(fdialogue(adata['dialogue']))
 				usercon()
+				if GUY_STAGE < GUY_MAX_STAGE:
+					GUY_STAGE += 1
 				return
 
 		# Show a hint
@@ -184,7 +221,7 @@ def start_day():
 		if 'addOptions' in adata:
 			for opt in adata['addOptions']:
 				newopt = copy.deepcopy(opt)
-				newopt['name'] = FG_GREEN+'[NEW] '+STYLE_RESET+opt['name']
+				newopt['name'] = FG_GREEN+'[NEW] '+STYLE_RESET+fdialogue(opt['name'])
 				triv['answers'].insert(0,newopt)
 
 		if 'changeScene' in adata:
@@ -242,7 +279,7 @@ def start_menu() -> int:
 
 def main():
 	"""Main entry point."""
-	global TRIVIA, ALL_DIALOGUE, RANDOM_ENCOUNTER
+	global TRIVIA, ALL_DIALOGUE, RANDOM_ENCOUNTER, CHARACTER
 
 	# Load various things
 	fpath = os.path.dirname(__file__)
@@ -252,6 +289,8 @@ def main():
 		ALL_DIALOGUE = json.load(f)
 	with open(f'{fpath}/random_encounter.json') as f:
 		RANDOM_ENCOUNTER = json.load(f)
+	with open(f'{fpath}/character.json') as f:
+		CHARACTER = json.load(f)
 	
 	while True: # Loop until the user chooses to quit the game.
 		menu_result = start_menu()
