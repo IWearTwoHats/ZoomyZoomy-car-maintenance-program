@@ -1,4 +1,7 @@
 {
+	"consultMechanic": "Consult your mechanic",
+	"towMechanic": "Call a tow truck",
+	"mechanicLie": "You tell the mechanic that you hit a banana peel and spun out of control. While that *may* have gotten him off your back, this is still going to be a costly repair.",
 	"gamePrelogue": "You are a young high school student with your whole life ahead of you. After learning to drive, you wish to be able to take yourself to school. Unfortunatly, due to your parents busy schedule, you don't have a car to drive. That is, until your uncle offered to lend his car for the duration of the school term. While the car is in your hands, *all* the maintenance is up to you.",
 	"lookDashboard": "If any problem occours, one of the first things you should do is observe the dashboard.",
 	"searchOilLight": "According to one Reddit user, that symbol is the Oil Pressure light.",

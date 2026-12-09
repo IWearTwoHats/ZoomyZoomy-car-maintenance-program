@@ -25,7 +25,7 @@
 		"scene": "As you're getting ready to leave, you realize that again, your car will not start.",
 		"answers": [
 			{
-				"name": "Consult your mechanic",
+				"name": "consultMechanic",
 				"type": "triv_success",
 				"dialogue": "John immediatly recognizes the situation. He instructs you to purchase a new battery for your car."
 			}
@@ -74,7 +74,7 @@
 				"dialogue": "PoppedHood",
 				"addOptions": [
 					{
-						"name": "Consult your mechanic",
+						"name": "consultMechanic",
 						"type": "triv_success",
 						"dialogue": "mechanicFillCoolant"
 					}
@@ -217,7 +217,85 @@
 		]
 	},
 	"sceneWobblyTire": {
-		"scene": "As you're driving along, you notice that the car is shaking. You stick your head out the window and see that the tire is wobbling.",
-		"answers": []
+		"scene": "As you're driving along, you notice a pothole that you try to avoid, but fail and hit it going 50 MPH. After that the car is shaking, you stick your head out the window and see that the tire is wobbling.",
+		"answers": [
+			{
+				"name": "Ignore it",
+				"type": "triv_failure",
+				"dialogue": "You continue down the highway, and then hear a loud bang.",
+				"removeRandomEncounter": true,
+				"nextEvent": "sceneWobblyTire2"
+			},
+			{
+				"name": "Schedule an appointment with Les Schwab",
+				"type": "triv_success",
+				"dialogue": "You get your car in the next day and they say you had an unbalanced tire. They give you a list of reasons this could have caused damage to your car, but the main one was that you could blowout a tire or have to replace shocks or many other parts.",
+				"removeRandomEncounter": true
+			},
+			{
+				"name": "Call Bob with a tow truck",
+				"type": "triv_success",
+				"dialogue": "You call Bob and he picks you up as well as your car. He says you broke a weight on your tire which caused an unbalanced tire. This is good he caught it early otherwise it could have blownout your tire or ruined your shocks among other things."
+			}
+		]
+	},
+	"sceneWobblyTire2": {
+		"scene": "After pulling over, you observe that your tire has exploded.",
+		"answers": [
+			{
+				"name": "\"I don't need tires, time to keep driving!\"",
+				"type": "triv_failure",
+				"dialogue": "You continue to drive with a dead tire. The car is tilted to the side and keeps shaking. You continue driving until you start hearing a loud grinding sound.",
+				"nextEvent": "sceneWobblyTire3"
+			},
+			{
+				"name": "towMechanic",
+				"type": "triv_success",
+				"dialogue": "You summon a tow truck to take your car to the mechanic. Once there, the mechanic explains that your wheel "
+			}
+		]
+	},
+	"sceneWobblyTire3": {
+		"scene": "You pull over after hearing the grinding, and see that the tire has now left the car, leaving only the metal rim behind. The rim is now all bent out of shape and quite unusable.",
+		"answers": [
+			{
+				"name": "Keep driving!",
+				"type": "triv_failure",
+				"dialogue": "You continue driving on the rim, but the tilt and grinding kept getting worse.",
+				"nextEvent": "sceneWobblyTire4"
+			},
+			{
+				"name": "towMechanic",
+				"type": "triv_success",
+				"dialogue": "The grinding sound was quite concerning, so you decided to call a tow truck. The mechanic explains that your tire exploded and flew off the car.",
+				"hint": "If your car is ever shaking, it's probably not the best idea to keep driving."
+			}
+		]
+	},
+	"sceneWobblyTire4": {
+		"scene": "The metal on the rim has now worn down so much, that the front of the car is now resting on the ground. Seems as if you should have stopped a while ago.",
+		"answers": [
+			{
+				"name": "towMechanic",
+				"type": "triv_success",
+				"dialogue": "You finally decide to have your car towed to the mechanic.",
+				"nextEvent": "sceneWobblyTire5"
+			}
+		]
+	},
+	"sceneWobblyTire5": {
+		"scene": "At the shop, the mechanic asks \"What the hell happened?\", how should you continue?",
+		"answers": [
+			{
+				"name": "Lie",
+				"type": "triv_failure",
+				"dialogue": "mechanicLie"
+			},
+			{
+				"name": "Lie",
+				"type": "triv_failure",
+				"dialogue": "mechanicLie"
+			}
+		]
 	}
 }
