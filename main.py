@@ -3,6 +3,7 @@
 # I'ma 'bouta watch all my skill go down the drain for this
 
 import os
+import sys
 import copy
 import json
 import shutil
@@ -10,7 +11,9 @@ import random
 from typing import Any
 from PIL import Image
 
-from drawstring.color import (
+sys.path.append(os.path.dirname(__file__))
+
+from uncar_color import (
 	FG_YELLOW,
 	FG_GREEN,
 	FG_BLUE,
