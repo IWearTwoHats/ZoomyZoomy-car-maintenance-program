@@ -1,6 +1,7 @@
 {
 	"sceneFaultyBattery": {
 		"scene": "You're about to head home, but when you turn the key, nothing happens. The lights on the dashboard remain dark.",
+		"image": "dashboard.png",
 		"answers": [
 			{
 				"name": "Wait an hour",
@@ -23,6 +24,7 @@
 	},
 	"sceneFaultyBattery2": {
 		"scene": "As you're getting ready to leave, you realize that again, your car will not start.",
+		"image": "dashboard.png",
 		"answers": [
 			{
 				"name": "consultMechanic",
@@ -33,6 +35,7 @@
 	},
 	"sceneLowFuel": {
 		"scene": "All of a sudden you feel your car start shaking a little, you also hear what sounds like the engine surging. What do you do?",
+		"image": "car-shake.png",
 		"answers": [
 			{
 				"name": "Look at your dashboard",
@@ -67,6 +70,7 @@
 	},
 	"sceneLowCoolant": {
 		"scene": "You notice steam coming out from under your hood, you pull off to the side of the road. What do you do?",
+		"image": "car-smoke.png",
 		"answers": [
 			{
 				"name": "Pop the hood and look at your engine",
@@ -84,12 +88,13 @@
 				"name": "Doomscroll on your phone until the steam stops",
 				"setattrs": {"engineSeizeTime": 2},
 				"type": "triv_success",
-				"dialogue": "Congrats the steam stopped after doomscrolling for 10 minutes"
+				"dialogue": "Congrats, the steam stopped after doomscrolling for 10 minutes."
 			}
 		]
 	},
 	"sceneOilPressure": {
 		"scene": "A strange light appeared on your dashboard. It oddly looks like a red genie lamp. what will you do?",
+		"image": "oil-pressure-light.png",
 		"answers": [
 			{
 				"name": "Look it up online",
@@ -112,6 +117,7 @@
 	},
 	"sceneWinterDischarge": {
 		"scene": "You decide not to drive your car all winter break, it's been really cold and you forgot to start the car. Now when you go to start it nothing happens.",
+		"image": "dashboard.png",
 		"answers": [
 			{
 				"name": "It's because I forgot to start it in the cold and now my battery is dead",
@@ -125,13 +131,12 @@
 			},
 			{
 				"name": "It's because I forgot to change the carburetor filter and now it's not getting oil",
-				"type": "oneTimeDialogue",
-				"dialogue": "changeCFil",
-				"removeRandomEncounter": true
+				"type": "one_time_dialogue",
+				"dialogue": "changeCFil"
 			},
 			{
 				"name": "It's because I forgot to change the spark plugs in my diesel engine",
-				"type": "triv_failure",
+				"type": "one_time_dialogue",
 				"dialogue": "dieselGlowPlug",
 				"hint": "newBattery"
 			}
@@ -139,12 +144,12 @@
 	},
 	"sceneTirePop": {
 		"scene": "You're driving down I-5 and notice some shrapnel in the road and it looks sharp. As you swerve around it you notice a bump and know that you hit it. You get out of the car and hear a hissing sound in your rear right tire. Luckily you were close enough that you made it home, how do you check where the puncture is?",
+		"image": "flat_tire.png",
 		"answers": [
 			{
 				"name": "Use a spray bottle with a mixture of soap and water.",
 				"type": "triv_success",
-				"dialogue": "soapPatchTire",
-				"removeRandomEncounter": true
+				"dialogue": "soapPatchTire"
 			},
 			{
 				"name": "Grab a small handheld torch to find where the leak is.",
@@ -166,10 +171,11 @@
 	},
 	"sceneRodKnock": {
 		"scene": "You're about to drive to school in the morning, but as you start your car, a subtle but persistant knocking sound makes itself known.",
+		"image": "audio.png",
 		"answers": [
 			{
 				"name": "Ignore it and turn up your music",
-				"type": "triv_failiure",
+				"type": "triv_failure",
 				"dialogue": "loudMusic",
 				"setattrs": {"engineSeizeTime": 2}
 			},
@@ -194,10 +200,9 @@
 				"dialogue": "After you've ignored the not-problem, you began to smell the scent of extremely hot metal.",
 				"addOptions": [
 					{
-						"name": "Take it to the Mechanic",
-						"type": "one_time_dialogue",
-						"dialogue": "He says that you had an oil leak and was causing damage to your engine which started to crack your piston head.",
-						"removeRandomEncounter": true
+						"name": "takeToMechanic",
+						"type": "triv_success",
+						"dialogue": "He says that you had an oil leak and was causing damage to your engine which started to crack your piston head."
 					}
 				]
 			},
@@ -207,10 +212,9 @@
 				"dialogue": "The website you found said that it is most likely to be an oil leak that interacted with water.",
 				"addOptions": [
 					{
-						"name": "Take it to the Mechanic",
+						"name": "takeToMechanic",
 						"type": "triv_success",
-						"dialouge": "LeakyBoiTriv",
-						"removeRandomEncounter": true
+						"dialogue": "LeakyBoiTriv"
 					}
 				]
 			}
@@ -218,19 +222,18 @@
 	},
 	"sceneWobblyTire": {
 		"scene": "As you're driving along, you notice a pothole that you try to avoid, but fail and hit it going 50 MPH. After that the car is shaking, you stick your head out the window and see that the tire is wobbling.",
+		"image": "tire_shake.png",
 		"answers": [
 			{
 				"name": "Ignore it",
 				"type": "triv_failure",
 				"dialogue": "You continue down the highway, and then hear a loud bang.",
-				"removeRandomEncounter": true,
 				"nextEvent": "sceneWobblyTire2"
 			},
 			{
 				"name": "Schedule an appointment with Les Schwab",
 				"type": "triv_success",
-				"dialogue": "You get your car in the next day and they say you had an unbalanced tire. They give you a list of reasons this could have caused damage to your car, but the main one was that you could blowout a tire or have to replace shocks or many other parts.",
-				"removeRandomEncounter": true
+				"dialogue": "You get your car in the next day and they say you had an unbalanced tire. They give you a list of reasons this could have caused damage to your car, but the main one was that you could blowout a tire or have to replace shocks or many other parts."
 			},
 			{
 				"name": "Call Bob with a tow truck",
@@ -241,6 +244,7 @@
 	},
 	"sceneWobblyTire2": {
 		"scene": "After pulling over, you observe that your tire has exploded.",
+		"image": "tire_shake.png",
 		"answers": [
 			{
 				"name": "\"I don't need tires, time to keep driving!\"",
@@ -257,6 +261,7 @@
 	},
 	"sceneWobblyTire3": {
 		"scene": "You pull over after hearing the grinding, and see that the tire has now left the car, leaving only the metal rim behind. The rim is now all bent out of shape and quite unusable.",
+		"image": "tire_shake.png",
 		"answers": [
 			{
 				"name": "Keep driving!",
@@ -274,6 +279,7 @@
 	},
 	"sceneWobblyTire4": {
 		"scene": "The metal on the rim has now worn down so much, that the front of the car is now resting on the ground. Seems as if you should have stopped a while ago.",
+		"image": "tire_shake.png",
 		"answers": [
 			{
 				"name": "towMechanic",
@@ -285,6 +291,7 @@
 	},
 	"sceneWobblyTire5": {
 		"scene": "At the shop, the mechanic asks \"What the hell happened?\", how should you continue?",
+		"image": "tire_shake.png",
 		"answers": [
 			{
 				"name": "Lie",
@@ -295,6 +302,61 @@
 				"name": "Lie",
 				"type": "triv_failure",
 				"dialogue": "mechanicLie"
+			}
+		]
+	},
+	"sceneCrackedWindshield": {
+		"scene": "As your driving along, a stray rock flies up and collides with your windsheild. It's still intact, but there is now a small crack in the corner.",
+		"image": "windshield-broke.png",
+		"answers": [
+			{
+				"name": "Counsult Mechanic",
+				"type": "one_time_dialogue",
+				"dialogue": "He quotes you $500 to fix it then and there",
+				"addOptions": [
+					{
+						"name": "That's so pricey, but sure",
+						"type": "triv_success",
+						"dialogue": "You tell him you need it changed, so he gets it fixed with no worries."
+					}
+				]
+			},
+			{
+				"name": "Ignore the issue",
+				"type": "triv_failure",
+				"dialogue": "You tell him that it's way to much money",
+				"nextEvent": "sceneBrokeWindow"
+			}
+		]
+	},
+	"sceneBrokeWindow": {
+		"scene": "It's the next day and as you start to drive to school you notice that the crack has gotten a little larger",
+		"answers": [
+			{
+				"name": "Ignore it",
+				"type": "triv_failure",
+				"dialogue": "You chose to ignore the issue because you didn't think much of it, but the next day you notice it was haflway down your winshield",
+				"nextEvent": "sceneShatteredWindow" 
+			},
+			{
+				"name": "Fix it",
+				"type": "triv_success",
+				"dialogue": "You finally decide you need to get the window fixed because since it's getting worse and worse. Since the damage is extreme they quote you over $1,000 compared the $500 to just fix the tiny crack"
+			}
+		]
+	},
+	"sceneShatteredWindow": {
+		"scene": "After you chose to ignore the issue you're driving along the highway when out of nowhere the windshield shatters and glass flies everywhere. You were unharmed thankfully.",
+		"answers": [
+			{
+				"name": "Take it to the window repair shop",
+				"type": "triv_success",
+				"dialogue": "You tell them you didn't think much of it, but then it shattered. They explain how small cracks can cause such a large issue."
+			},
+			{
+				"name": "Drive without a windshield",
+				"type": "triv_failure",
+				"dialogue": "As you're driving a cop pulls you over an you get a major ticket as well as he tows your car to the impound lot"
 			}
 		]
 	}

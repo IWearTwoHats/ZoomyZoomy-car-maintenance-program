@@ -6,7 +6,7 @@ import os
 import copy
 import json
 import shutil
-from random import randint
+import random
 from typing import Any
 from PIL import Image
 
@@ -31,9 +31,11 @@ TRIV_INCORRECT = 2
 ALL_TRIVIA: dict[str, dict[str, Any]] # Everyone gets global variables!
 CAN_RANDOM_ENCOUNTER: list[str]
 RANDOM_ENCOUNTER: list[str]
-CHARACTER: list[list[int]]
+QUESTIONS: list[str]
 GUY_STAGE = 0
 GUY_MAX_STAGE = 13
+Q_CORRECT = 0
+Q_INCORRECT = 0
 
 class GameExit(Exception):...
 
@@ -46,7 +48,6 @@ def render_image(x: int, y: int, path: str):
 	iwidth, iheight = get_image_size(path)
 	image_x = x+1
 	image_y = y+1
-	print(image_y)
 
 	print(end='\033[s')
 	for py in range(0, iheight, 2):
@@ -58,11 +59,27 @@ def render_image(x: int, y: int, path: str):
 		print(end='\033[0m')
 	print(end='\033[u')
 
+def render_triv_image(filename: str):
+	ipath = os.path.dirname(__file__) + f'/images/{filename}'
+	tsize = shutil.get_terminal_size()
+	isize = get_image_size(ipath)
+	render_image(0,tsize[1]-(isize[1]//2),ipath)
+
 def render_uncle():
 	ipath = os.path.dirname(__file__) + f'/images/guy_{GUY_STAGE:0>2}.png'
 	tsize = shutil.get_terminal_size()
 	isize = get_image_size(ipath)
-	render_image(0,tsize[1]-(isize[1]//2),ipath)
+	render_image(tsize[0]-isize[0],tsize[1]-(isize[1]//2),ipath)
+
+def render_crown():
+	ipath = os.path.dirname(__file__) + '/images/rowan-crown.png'
+	tsize = shutil.get_terminal_size()
+	isize = get_image_size(ipath)
+
+	x = (tsize[0]//2)-(isize[0]//2)
+	y = (tsize[1]//2)-(isize[1]//4)
+
+	render_image(x,y,ipath)
 
 def markdownish(string: str):
 	"""Etsy markdown parser"""
@@ -82,9 +99,30 @@ def markdownish(string: str):
 
 	return newstr
 
+def wordwrap(string: str, width: int|None=None) -> list[str]:
+	"""Wrap words"""
+	width = shutil.get_terminal_size()[0] if width is None else width
+	lines = []
+
+	words = string.split(' ')
+	w_words = []
+	while True:
+		w_words.append(words[0])
+		del words[0]
+		if (done := (len(words) == 0)) or len(' '.join(w_words+[words[0]])) > width:
+			lines.append(' '.join(w_words))
+			w_words = []
+		if done:
+			break
+	return lines
+
 def fdialogue(dialogue: str):
 	"""If there is dialogue, return dialogue. Otherwise, return what you requested."""
-	return markdownish(ALL_DIALOGUE[dialogue] if dialogue in ALL_DIALOGUE else dialogue)
+	return (ALL_DIALOGUE[dialogue] if dialogue in ALL_DIALOGUE else dialogue)
+
+def pdialogue(dialogue: str):
+	for line in wordwrap(fdialogue(dialogue)):
+		print(line)
 
 class Car:
 	def __init__(self):
@@ -123,15 +161,18 @@ def usercon():
 
 def start_day():
 	"""Present the player with a problem, and update data accordingly."""
-	global GUY_STAGE
+	global GUY_STAGE, Q_CORRECT, Q_INCORRECT
 	try:
 		if car.next_event is None:
-			t_num = randint(0,len(CAN_RANDOM_ENCOUNTER)-1) # Pick a random trivia question.
-			triv = copy.deepcopy(TRIVIA[enc_name := CAN_RANDOM_ENCOUNTER[t_num]])
+			enc_name = QUESTIONS[0]
+			triv = copy.deepcopy(TRIVIA[enc_name])
+			QUESTIONS.remove(enc_name)
 		else:
-			triv = copy.deepcopy(enc_name := TRIVIA[car.next_event])
+			enc_name = car.next_event
+			triv = copy.deepcopy(TRIVIA[enc_name])
 	except KeyError:
 		print(f'ERROR: "{enc_name}" is not a valid encounter!')
+		exit(255)
 	car.next_event = None
 	nmsg = None
 	while True:
@@ -141,7 +182,7 @@ def start_day():
 			CLEAR_SCREEN + \
 			CUR_HOME + \
 			STYLE_BOLD + \
-			triv['scene'] + \
+			'\n'.join([line for line in wordwrap(triv['scene'])]) + \
 			STYLE_RESET
 		)
 
@@ -154,6 +195,8 @@ def start_day():
 			print(FG_YELLOW+nmsg+STYLE_RESET)
 			nmsg = None
 
+		if 'image' in triv:
+			render_triv_image(triv['image'])
 		render_uncle()
 
 		# Take input from the user
@@ -177,6 +220,7 @@ def start_day():
 		adata = triv['answers'][ans]
 
 		# Update car attributes (if present)
+		# love how this just does nothing
 		if 'setattrs' in adata:
 			for k, v in adata['setattrs'].items():
 				setattr(car, k, v)
@@ -184,11 +228,6 @@ def start_day():
 		# Check to see if a next encounter has been provided
 		if 'nextEvent' in adata:
 			car.next_event = adata['nextEvent']
-
-		# Make this event not encounterable randomly
-		if 'removeRandomEncounter' in adata:
-			if adata['removeRandomEncounter'] is True:
-				CAN_RANDOM_ENCOUNTER.remove(enc_name)
 
 		match adata['type']:
 			case 'one_time_dialogue':
@@ -201,14 +240,16 @@ def start_day():
 
 			case 'triv_success':
 				# No immediate repercusions
-				print(fdialogue(adata['dialogue']))
+				pdialogue(adata['dialogue'])
 				usercon()
+				Q_CORRECT += 1
 				return
 
 			case 'triv_failure':
 				# Whatever the user did, it's bad.
-				print(fdialogue(adata['dialogue']))
+				pdialogue(adata['dialogue'])
 				usercon()
+				Q_INCORRECT += 1
 				if GUY_STAGE < GUY_MAX_STAGE:
 					GUY_STAGE += 1
 				return
@@ -229,16 +270,27 @@ def start_day():
 
 def start_game():
 	"""Start the game."""
-	global CAN_RANDOM_ENCOUNTER
-	CAN_RANDOM_ENCOUNTER = copy.copy(RANDOM_ENCOUNTER)
-	print(STYLE_BOLD+'PRELOGUE'+STYLE_RESET)
-	print(fdialogue('gamePrelogue'))
+	global CAN_RANDOM_ENCOUNTER, GUY_STAGE, QUESTIONS, Q_INCORRECT, Q_CORRECT
+	QUESTIONS = copy.copy(RANDOM_ENCOUNTER)
+	random.shuffle(QUESTIONS)
+	GUY_STAGE = 0
+	Q_CORRECT = 0
+	Q_INCORRECT = 0
+	print(STYLE_BOLD+'PROLOGUE'+STYLE_RESET)
+	pdialogue('gamePrologue')
 	print()
 	usercon()
 
-	for i in range(10):
+	while len(QUESTIONS) > 0:
 		start_day()
-	print(CLEAR_SCREEN + CUR_HOME + 'gameEnding')
+
+	print(end=CLEAR_SCREEN + CUR_HOME)
+	if Q_CORRECT > (len(RANDOM_ENCOUNTER)//4*3):
+		pdialogue('gameWin')
+		render_crown()
+	else:
+		pdialogue('gameLose')
+
 	usercon()
 
 def start_menu() -> int:
@@ -270,7 +322,13 @@ def start_menu() -> int:
 				return ACTION_QUIT
 			return
 		elif cmd == 'help':
-			print('TODO: help function') # TODO: help function
+			print()
+			with open(os.path.dirname(__file__) + '/help.txt') as f:
+				pdialogue(f.read())
+			usercon()
+			return
+		elif cmd == 'crown':
+			render_crown()
 			usercon()
 			return
 		else:
@@ -279,7 +337,7 @@ def start_menu() -> int:
 
 def main():
 	"""Main entry point."""
-	global TRIVIA, ALL_DIALOGUE, RANDOM_ENCOUNTER, CHARACTER
+	global TRIVIA, ALL_DIALOGUE, RANDOM_ENCOUNTER
 
 	# Load various things
 	fpath = os.path.dirname(__file__)
@@ -289,8 +347,6 @@ def main():
 		ALL_DIALOGUE = json.load(f)
 	with open(f'{fpath}/random_encounter.json') as f:
 		RANDOM_ENCOUNTER = json.load(f)
-	with open(f'{fpath}/character.json') as f:
-		CHARACTER = json.load(f)
 	
 	while True: # Loop until the user chooses to quit the game.
 		menu_result = start_menu()
